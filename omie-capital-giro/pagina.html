@@ -1,0 +1,181 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.cg{display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.cg h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.cg h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.cg .lead{font-size:var(--cds-font-size-body);max-width:70ch;margin:var(--cds-gap-sm) 0 0;line-height:1.5}
+.cg .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-sm)}
+.cg .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.cg .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.cg .k-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cg .k-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0}
+.cg .k-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cg .bad{color:var(--color-bad)} .cg .ok{color:var(--color-ok)} .cg .warn{color:var(--color-warn)}
+.cg .tw{overflow-x:auto}
+.cg table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.cg th,.cg td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.cg th:first-child,.cg td:first-child,.cg th.l,.cg td.l{text-align:left}
+.cg th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.cg tr.proj td{background:color-mix(in srgb,var(--color-panel) 60%,transparent)}
+.cg .chart{position:relative;min-height:300px}
+.cg .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);display:none;white-space:nowrap}
+.cg .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.cg .axis path,.cg .axis line{stroke:var(--cds-chart-axis)}
+.cg .legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
+.cg .sw{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.cg ul.alerts{margin:0;padding-left:1.2em;line-height:1.6;max-width:80ch}
+.cg .row{display:flex;gap:var(--cds-gap-md);align-items:center;flex-wrap:wrap}
+.cg details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);max-width:80ch;line-height:1.5}
+</style>
+<div class="cg" data-read lang="pt-BR">
+<header id="topo">
+  <h1>Capital de giro — Macesy e ESY</h1>
+  <p class="sub">Relatório semanal para Mac, Edson e Solange. Dados da Omie extraídos em <span data-draw="extraido">—</span>.</p>
+  <p class="lead" id="conclusao">No cenário base, o caixa somado das duas empresas chega a <b data-draw="k-min" data-source="kpis" data-field="min_saldo_base" data-where="empresa=Consolidado">—</b> na semana de <b data-draw="k-minsem">—</b>. Para atravessar os próximos 3 meses sem descer da reserva mínima, faltam <b data-draw="k-nec" data-source="kpis" data-field="necessidade_base" data-where="empresa=Consolidado">—</b> de capital de giro. Se nada além do que está cadastrado na Omie entrar, faltam <b data-draw="k-nec-est" data-source="kpis" data-field="necessidade_estresse" data-where="empresa=Consolidado">—</b>.</p>
+</header>
+
+<section id="indicadores" class="grid">
+  <div class="card" id="card-saldo" data-embeddable><div class="k-label">Saldo em conta hoje (consolidado)</div><div class="k-val" data-draw="k-saldo" data-source="kpis" data-field="saldo_hoje" data-where="empresa=Consolidado">—</div><div class="k-note">dos quais <span data-draw="k-emp" data-source="kpis" data-field="emprestimos_dez" data-where="empresa=Consolidado">—</span> vieram de empréstimos nas últimas 4 semanas</div></div>
+  <div class="card" id="card-queima" data-embeddable><div class="k-label">Resultado de caixa por semana (últimas 13 semanas)</div><div class="k-val" data-draw="k-queima" data-source="kpis" data-field="queima_semanal" data-where="empresa=Consolidado">—</div><div class="k-note">entradas menos saídas, sem empréstimos e transferências</div></div>
+  <div class="card" id="card-nec" data-embeddable><div class="k-label">Capital de giro necessário — cenário base</div><div class="k-val" data-draw="k-nec2" data-source="kpis" data-field="necessidade_base" data-where="empresa=Consolidado">—</div><div class="k-note">nas próximas 13 semanas, com reserva de 2 semanas de saídas</div></div>
+  <div class="card" id="card-nec-est" data-embeddable><div class="k-label">Capital de giro necessário — cenário de estresse</div><div class="k-val" data-draw="k-nec-est2" data-source="kpis" data-field="necessidade_estresse" data-where="empresa=Consolidado">—</div><div class="k-note">só com o que já está cadastrado na Omie</div></div>
+  <div class="card" id="card-div" data-embeddable><div class="k-label">Base, sem as distribuições de lucro programadas</div><div class="k-val" data-draw="k-semdiv" data-source="kpis" data-field="necessidade_base_sem_div" data-where="empresa=Consolidado">—</div><div class="k-note">Macesy tem <span data-draw="k-div" data-source="kpis" data-field="dividendos_13s" data-where="empresa=Macesy">—</span> de dividendos agendados</div></div>
+</section>
+
+<section id="por-empresa">
+  <h2>Por empresa</h2>
+  <p class="sub">Cada CNPJ precisa fechar o próprio caixa: o saldo de uma empresa só cobre a outra por mútuo formal.</p>
+  <div class="tw"><table data-source="kpis" data-row-key="empresa">
+    <thead><tr><th data-field="empresa">Empresa</th><th data-field="saldo_hoje">Saldo hoje</th><th data-field="emprestimos_dez">Empréstimos dez.</th><th data-field="queima_semanal">Caixa/semana (13s)</th><th data-field="reserva">Reserva mínima</th><th data-field="min_saldo_base">Menor saldo (base)</th><th data-field="semana_min_base">Semana</th><th data-field="necessidade_base">Necessidade (base)</th><th data-field="necessidade_estresse">Necessidade (estresse)</th><th data-field="necessidade_base_sem_div">Base sem dividendos</th></tr></thead>
+    <tbody data-draw="t-kpis"></tbody></table></div>
+</section>
+
+<section id="fluxo-projetado" class="card" data-embeddable>
+  <div class="row"><h2 style="margin:0">Saldo projetado, 13 semanas</h2>
+  <select class="dash-select" id="sel-emp" aria-label="Empresa"><option value="Consolidado">Consolidado</option><option value="Macesy">Macesy</option><option value="ESY">ESY</option></select></div>
+  <p class="sub">Saldo no fim de cada semana. A linha tracejada é a reserva mínima.</p>
+  <div class="chart" data-draw="c-saldo" data-source="fluxo kpis"></div>
+  <div class="legend"><span><span class="sw" style="background:var(--dash-c0,currentColor)" data-draw="sw0"></span>Cenário base</span><span><span class="sw" data-draw="sw1"></span>Estresse (só cadastrado)</span><span><span class="sw" style="border-top:2px dashed var(--cds-chart-reference);height:0"></span>Reserva mínima</span></div>
+</section>
+
+<section id="fluxo-semanal">
+  <h2>Fluxo de caixa semanal — realizado e projetado</h2>
+  <p class="sub">Empresa escolhida acima. Realizado: baixas das últimas 13 semanas. Projetado: cenário base.</p>
+  <div class="tw"><table data-source="fluxo" data-row-key="empresa,tipo,semana">
+    <thead><tr><th data-field="semana">Semana de</th><th data-field="tipo" class="l">Tipo</th><th data-field="entradas">Entradas</th><th data-field="saidas">Saídas</th><th data-field="emprestimos">Empréstimos recebidos</th><th data-field="saldo_base">Saldo (base)</th><th data-field="saldo_estresse">Saldo (estresse)</th></tr></thead>
+    <tbody data-draw="t-fluxo"></tbody></table></div>
+</section>
+
+<section id="alertas">
+  <h2>O que pesa na decisão</h2>
+  <ul class="alerts">
+    <li><b data-draw="a-emp" data-source="kpis" data-field="emprestimos_dez" data-where="empresa=Consolidado">—</b> do saldo atual são empréstimos bancários tomados nas últimas 4 semanas. Sem eles, o caixa de hoje seria bem menor do que parece.</li>
+    <li>Nas últimas 13 semanas as duas empresas gastaram mais do que receberam: <b data-draw="a-res" data-source="kpis" data-field="resultado_caixa_13s" data-where="empresa=Consolidado">—</b> no período.</li>
+    <li>A Macesy tem <b data-draw="a-div" data-source="kpis" data-field="dividendos_13s" data-where="empresa=Macesy">—</b> de distribuição de lucros agendada nas próximas 13 semanas. Adiá-la reduz a necessidade da Macesy no cenário base de <b data-draw="a-mac-base" data-source="kpis" data-field="necessidade_base" data-where="empresa=Macesy">—</b> para <b data-draw="a-mac-sd" data-source="kpis" data-field="necessidade_base_sem_div" data-where="empresa=Macesy">—</b>.</li>
+    <li>No cenário base, a ESY sozinha precisa de <b data-draw="a-esy" data-source="kpis" data-field="necessidade_base" data-where="empresa=ESY">—</b>. A receita dela depende de poucos contratos (veja o DRE e a pontualidade).</li>
+    <li>Da 8ª semana em diante, o cenário base supõe faturar 85% do ritmo das últimas 13 semanas, porque quase nada está cadastrado na Omie para esse período.</li>
+  </ul>
+</section>
+
+<section id="pagar">
+  <h2>Contas a pagar por vencimento</h2>
+  <div class="tw"><table data-source="pagar_faixas" data-row-key="empresa,faixa">
+    <thead><tr><th data-field="empresa">Empresa</th><th data-field="faixa" class="l">Vencimento</th><th data-field="valor">Valor</th></tr></thead>
+    <tbody data-draw="t-pagar"></tbody></table></div>
+</section>
+
+<section id="receber">
+  <h2>Contas a receber em aberto</h2>
+  <div class="tw"><table data-source="receber" data-row-key="empresa,documento">
+    <thead><tr><th data-field="empresa">Empresa</th><th data-field="cliente" class="l">Cliente</th><th data-field="documento" class="l">Documento</th><th data-field="vencimento">Vencimento</th><th data-field="valor">Valor</th><th data-field="dias_atraso">Dias de atraso</th><th data-field="situacao" class="l">Situação</th></tr></thead>
+    <tbody data-draw="t-receber"></tbody></table></div>
+</section>
+
+<section id="inadimplencia">
+  <h2>Inadimplência e pontualidade por cliente</h2>
+  <p class="sub">Recebimentos de serviços das últimas 13 semanas. Atraso médio em dias depois do vencimento.</p>
+  <div class="tw"><table data-source="pontualidade" data-row-key="empresa,cliente">
+    <thead><tr><th data-field="empresa">Empresa</th><th data-field="cliente" class="l">Cliente</th><th data-field="titulos">Títulos</th><th data-field="recebido">Recebido</th><th data-field="atraso_medio_dias">Atraso médio (dias)</th><th data-field="pagos_com_atraso">Pagos com atraso</th></tr></thead>
+    <tbody data-draw="t-pont"></tbody></table></div>
+</section>
+
+<section id="dre">
+  <h2>DRE gerencial</h2>
+  <p class="sub">Por data de emissão. Empréstimos foram retirados da receita e aparecem na última coluna.</p>
+  <div class="tw"><table data-source="dre" data-row-key="empresa,mes">
+    <thead><tr><th data-field="empresa">Empresa</th><th data-field="mes" class="l">Mês</th><th data-field="receita_bruta">Receita bruta</th><th data-field="custos">Custos e impostos</th><th data-field="lucro_bruto">Lucro bruto</th><th data-field="margem_bruta">Margem bruta</th><th data-field="pessoal">Pessoal</th><th data-field="administrativas">Administrativas</th><th data-field="resultado_operacional">Resultado operacional</th><th data-field="financeiro_liquido">Financeiro</th><th data-field="investimentos">Investimentos</th><th data-field="resultado">Resultado</th><th data-field="emprestimos_captados">Empréstimos captados</th></tr></thead>
+    <tbody data-draw="t-dre"></tbody></table></div>
+</section>
+
+<section id="despesas" class="grid">
+  <div><h2>Despesas por categoria</h2><p class="sub">Pagas nas últimas 13 semanas, 8 maiores por empresa.</p>
+  <div class="tw"><table data-source="despesas_cat" data-row-key="empresa,categoria">
+    <thead><tr><th data-field="empresa">Empresa</th><th data-field="categoria" class="l">Categoria</th><th data-field="valor">Valor</th></tr></thead>
+    <tbody data-draw="t-cat"></tbody></table></div></div>
+  <div><h2>Despesas por centro de custo</h2><p class="sub">Pagas nas últimas 13 semanas, pelo rateio da Omie.</p>
+  <div class="tw"><table data-source="despesas_cc" data-row-key="empresa,centro_custo">
+    <thead><tr><th data-field="empresa">Empresa</th><th data-field="centro_custo" class="l">Centro de custo</th><th data-field="valor">Valor</th></tr></thead>
+    <tbody data-draw="t-cc"></tbody></table></div></div>
+</section>
+
+<details id="premissas"><summary>Como os números são calculados</summary>
+<p>Reserva mínima: 2 semanas da saída média realizada de cada empresa. Cenário base: recebimentos cadastrados na Omie nas 7 primeiras semanas; depois, 85% da entrada média semanal das últimas 13 semanas, somada aos custos variáveis que costumam não estar cadastrados. Cenário de estresse: só os títulos a pagar e a receber já cadastrados. Necessidade de capital de giro = reserva mínima menos o menor saldo projetado. Transferências entre contas da mesma empresa e entradas de empréstimo ficam fora das entradas operacionais. A empresa Villas não entra no relatório.</p>
+</details>
+</div>
+<script>
+window.cgLoc=d3.formatLocale({decimal:',',thousands:'.',grouping:[3],currency:['R$ ','']});
+window.brl=(v)=>v==null||isNaN(+v)?'—':cgLoc.format('$,.0f')(+v);
+window.pct=(v)=>v==null?'—':cgLoc.format('.0%')(+v);
+window.dt=(s)=>{if(!s)return '—';const [y,m,d]=String(s).slice(0,10).split('-');return `${d}/${m}/${y}`;};
+window.kp=(emp,f)=>{const k=dash.data('kpis');if(k.status!=='ok')return null;const r=k.data.find(x=>x.empresa===emp);return r?r[f]:null;};
+window.cgEmp=()=>{const s=document.querySelector('#sel-emp');return s?s.value:'Consolidado';};
+const kv=(name,emp,f,cls)=>dash.draw(name,(el)=>{const v=kp(emp,f);el.textContent=v==null?'—':brl(v);if(cls)el.className=v!=null&&cls(v)?'bad':'';});
+const neg=(v)=>v<0, pos=(v)=>v>0;
+kv('k-min','Consolidado','min_saldo_base',neg);kv('k-nec','Consolidado','necessidade_base',pos);kv('k-nec-est','Consolidado','necessidade_estresse',pos);
+kv('k-saldo','Consolidado','saldo_hoje');kv('k-emp','Consolidado','emprestimos_dez');kv('k-queima','Consolidado','queima_semanal',neg);
+kv('k-nec2','Consolidado','necessidade_base',pos);kv('k-nec-est2','Consolidado','necessidade_estresse',pos);kv('k-semdiv','Consolidado','necessidade_base_sem_div',pos);kv('k-div','Macesy','dividendos_13s');
+kv('a-emp','Consolidado','emprestimos_dez');kv('a-res','Consolidado','resultado_caixa_13s',neg);kv('a-div','Macesy','dividendos_13s');kv('a-mac-base','Macesy','necessidade_base');kv('a-mac-sd','Macesy','necessidade_base_sem_div');kv('a-esy','ESY','necessidade_base');
+dash.draw('k-minsem',(el)=>{const v=kp('Consolidado','semana_min_base');el.textContent=v?dt(v):'—';});
+dash.draw('extraido',(el)=>{const k=dash.data('kpis');const m=k.status==='ok'&&k.meta?[].concat(k.meta).find(x=>x&&x.label==='Extraído em'):null;el.textContent=m?dt(m.value):'—';});
+document.querySelectorAll('#sel-emp').forEach(s=>s.addEventListener('change',()=>{dash.draw('c-saldo');dash.draw('t-fluxo');}));
+function tbl(name,src,cols,filter,sort,keyf){dash.draw(name,(tb)=>{const d=dash.data(src);tb.replaceChildren();
+  if(d.status==='error'){const tr=tb.insertRow();const td=tr.insertCell();td.colSpan=cols.length;td.textContent='Não foi possível carregar estes dados.';return;}
+  if(d.status!=='ok')return;let rows=d.data.filter(filter||(()=>true));if(sort)rows=rows.slice().sort(sort);
+  rows.forEach(r=>{const tr=tb.insertRow();if(keyf)tr.dataset.key=keyf(r);if(r.tipo==='Projetado')tr.className='proj';cols.forEach(([f,fmt,cls])=>{const td=tr.insertCell();td.textContent=fmt?fmt(r[f],r):(r[f]??'—');if(cls){const c=cls(r[f],r);if(c)td.className=c;}if(f==='cliente'||f==='categoria'||f==='centro_custo'||f==='faixa'||f==='documento'||f==='situacao'||f==='tipo'||f==='mes')td.classList.add('l');});});});}
+const enc=(...a)=>a.map(x=>encodeURIComponent(String(x))).join(',');
+const red=(v)=>v<0?'bad':'';
+tbl('t-kpis','kpis',[['empresa'],['saldo_hoje',brl],['emprestimos_dez',brl],['queima_semanal',brl,red],['reserva',brl],['min_saldo_base',brl,red],['semana_min_base',dt],['necessidade_base',brl,v=>v>0?'bad':'ok'],['necessidade_estresse',brl,v=>v>0?'bad':'ok'],['necessidade_base_sem_div',brl,v=>v>0?'warn':'ok']]);
+tbl('t-fluxo','fluxo',[['semana',dt],['tipo'],['entradas',brl],['saidas',brl],['emprestimos',v=>v?brl(v):''],['saldo_base',v=>v==null?'':brl(v),red],['saldo_estresse',v=>v==null?'':brl(v),red]],r=>{const e=cgEmp();return e==='Consolidado'?r.empresa==='Consolidado'||false:r.empresa===e;},(a,b)=>a.semana<b.semana?-1:1,r=>enc(r.empresa,r.tipo,r.semana));
+tbl('t-pagar','pagar_faixas',[['empresa'],['faixa'],['valor',brl]],null,(a,b)=>a.empresa===b.empresa?a.ordem-b.ordem:(a.empresa<b.empresa?1:-1));
+tbl('t-receber','receber',[['empresa'],['cliente'],['documento'],['vencimento',dt],['valor',brl],['dias_atraso',v=>String(v),v=>v>0?'bad':''],['situacao']],null,(a,b)=>a.vencimento<b.vencimento?-1:1);
+tbl('t-pont','pontualidade',[['empresa'],['cliente'],['titulos'],['recebido',brl],['atraso_medio_dias',v=>cgLoc.format('.1f')(v),v=>v>5?'warn':''],['pagos_com_atraso']],null,(a,b)=>b.recebido-a.recebido);
+tbl('t-dre','dre',[['empresa'],['mes'],['receita_bruta',brl],['custos',brl],['lucro_bruto',brl,red],['margem_bruta',pct,red],['pessoal',brl],['administrativas',brl],['resultado_operacional',brl,red],['financeiro_liquido',brl],['investimentos',brl],['resultado',brl,red],['emprestimos_captados',v=>v?brl(v):'']],null,(a,b)=>a.empresa===b.empresa?(a.ordem_mes<b.ordem_mes?-1:1):(a.empresa<b.empresa?1:-1));
+const topN=(rows,n)=>{const c={};return rows.filter(r=>(c[r.empresa]=(c[r.empresa]||0)+1)<=n);};
+dash.draw('t-cat',(tb)=>{const d=dash.data('despesas_cat');tb.replaceChildren();if(d.status!=='ok')return;topN(d.data.slice().sort((a,b)=>(a.empresa<b.empresa?1:a.empresa>b.empresa?-1:b.valor-a.valor)),8).forEach(r=>{const tr=tb.insertRow();[r.empresa,r.categoria,brl(r.valor)].forEach((t,i)=>{const td=tr.insertCell();td.textContent=t;if(i===1)td.className='l';});});});
+tbl('t-cc','despesas_cc',[['empresa'],['centro_custo'],['valor',brl]],null,(a,b)=>a.empresa===b.empresa?b.valor-a.valor:(a.empresa<b.empresa?1:-1));
+dash.draw('sw0',(el)=>{el.style.background=dash.colors[0];});
+dash.draw('sw1',(el)=>{el.style.background=dash.colors[1];});
+dash.draw('c-saldo',(el)=>{
+  const f=dash.data('fluxo');el.replaceChildren();if(f.status==='error'){el.textContent='Não foi possível carregar o fluxo.';return;}if(f.status!=='ok')return;
+  const e=cgEmp();const rows=f.data.filter(r=>r.empresa===e&&r.tipo==='Projetado').sort((a,b)=>a.semana<b.semana?-1:1);
+  const res=kp(e,'reserva');const W=el.clientWidth||600,H=300,m={t:12,r:16,b:28,l:72};
+  const x=d3.scalePoint().domain(rows.map(r=>r.semana)).range([m.l,W-m.r]);
+  const vals=rows.flatMap(r=>[r.saldo_base,r.saldo_estresse]).concat([res||0,0]);
+  const y=d3.scaleLinear().domain(d3.extent(vals)).nice().range([H-m.b,m.t]);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',`Saldo projetado de ${e} nas próximas 13 semanas, cenários base e estresse`);
+  svg.append('g').attr('class','axis').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(v=>cgLoc.format(',.0f')(v/1000)+' mil'));
+  const every=W<500?3:2;
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(x.domain().filter((_,i)=>i%every===0)).tickFormat(s=>dt(s).slice(0,5)));
+  svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).style('stroke','var(--cds-chart-grid)');
+  if(res!=null)svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(res)).attr('y2',y(res)).style('stroke','var(--cds-chart-reference)').attr('stroke-dasharray','5,4');
+  [['saldo_base',0],['saldo_estresse',1]].forEach(([k,i])=>{svg.append('path').datum(rows).attr('fill','none').style('stroke',dash.colors[i]).attr('stroke-width',2).attr('d',d3.line().x(r=>x(r.semana)).y(r=>y(r[k])));
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx',r=>x(r.semana)).attr('cy',r=>y(r[k])).attr('r',3).style('fill',dash.colors[i]);});
+  const tip=d3.select(el).append('div').attr('class','tip');
+  svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',W-m.l-m.r).attr('height',H-m.t-m.b).attr('fill','transparent')
+   .on('pointermove',(ev)=>{const [px]=d3.pointer(ev);const i=d3.leastIndex(rows,r=>Math.abs(x(r.semana)-px));const r=rows[i];if(!r)return;
+     tip.style('display','block').html('');tip.append('div').text('Semana de '+dt(r.semana));tip.append('div').text('Base: '+brl(r.saldo_base));tip.append('div').text('Estresse: '+brl(r.saldo_estresse));if(res!=null)tip.append('div').text('Reserva: '+brl(res));
+     const tx=Math.min(x(r.semana)+10,W-170);tip.style('left',tx+'px').style('top','10px');})
+   .on('pointerleave',()=>tip.style('display','none'));
+});
+</script>
