@@ -26,6 +26,21 @@ Defina `OMIE_DIR` (por exemplo `$PWD/.omie`) e grave cada resposta, como veio, e
 | `categorias.json` | `geral/categorias:ListarCategorias` | todas as páginas. |
 | `ref_extra.json` | `geral/departamentos:ListarDepartamentos` | formato `{"departamentos": {empresa: {codigo: nome}}, "categorias_extra": {empresa: {codigo: nome}}, "cod2cnpj": {"Macesy": {codigo_cliente: cnpj}}}`. `categorias_extra` recebe as categorias que faltam em `ListarCategorias`. `cod2cnpj` é opcional e dá nome a clientes que não aparecem no DRE. |
 
+Dois arquivos de entrada não vêm da Omie e ficam só em `$OMIE_DIR/raw/` (nunca no repositório):
+
+- `socios.json`: `{"Macesy": {"adiavel_90d": [codigo_fornecedor], "nao_adiavel": [codigo_fornecedor]}}`. Diz de qual sócio os dividendos podem ser adiados por 90 dias.
+- `pipeline_esy.json`: `{"atualizado_zoho": "AAAA-MM-DD", "negocios": [{"id", "nome", "valor", "fechamento", "classe", "cond", "parceiro", "empresa"}]}`. É montado a partir do Zoho CRM (passo 1b).
+
+### 1b. Pipeline no Zoho CRM (só leitura)
+
+Use somente consultas (`executeCOQLQuery`, `getRecords`, `getRelatedRecords`, `searchRecords`). Nunca crie, altere ou apague registros.
+
+1. Para cada negócio de `pipeline_esy.json`, leia de novo `Deal_Name, Amount, Stage, Closing_Date, Probability, Account_Name.Account_Name` com COQL (`where id in (...)`). Atualize `valor` e `fechamento`.
+2. Retire os negócios em `Closed Won`, porque eles passam a aparecer nas contas a receber da Omie. Retire também os negócios em `Closed Lost`.
+3. Procure nas notas dos negócios novas condições marcadas como PROVÁVEL ou POSSÍVEL e acrescente esses negócios.
+4. Valores de `cond`: `50/50` (50% na confirmação e 50% 14 dias após o treinamento), `50%c+7/50%+14`, `100%+14`, `100%+30`, `100%+45`.
+5. `empresa` é ESY para os negócios do parceiro principal. Os demais também ficam como ESY até o financeiro confirmar quem fatura.
+
 Cada arquivo de lista precisa ter o formato de `omie_consultar_em_varias`: `{"resultados": [{"empresa", "ok", "resposta"}]}`.
 
 Quando uma página falhar numa empresa (`ok: false`), repita a chamada só para essa página. Os registros repetidos são descartados pela chave (empresa, nCodMovCC, nCodTitulo, nCodBaixa).
@@ -37,18 +52,21 @@ export OMIE_DIR=$PWD/.omie          # OMIE_HOJE=AAAA-MM-DD opcional; o padrão �
 python3 analise.py && python3 cenarios.py && python3 export.py
 ```
 
-O resultado são 8 arquivos em `$OMIE_DIR/out/`: kpis, fluxo, pagar_faixas, receber, pontualidade, dre, despesas_cat e despesas_cc. Cada um tem o formato `{rows, meta}`, e o `meta` traz o código que gerou o arquivo.
+O resultado são 10 arquivos em `$OMIE_DIR/out/`: kpis, fluxo, pagar_faixas, receber, pontualidade, dre, despesas_cat, despesas_cc, pipeline e adiamento. Cada um tem o formato `{rows, meta}`, e o `meta` traz o código que gerou o arquivo.
 
 Premissas, definidas em `cenarios.py`:
 
-- A reserva mínima é de 2 semanas da saída média realizada.
+- A reserva mínima é de 4 semanas da saída média realizada.
 - Cenário base: nas semanas 1 a 7, entram os recebimentos cadastrados. Da semana 8 em diante, entram 85% da entrada média semanal das últimas 13 semanas.
 - Cenário de estresse: conta só o que está cadastrado na Omie.
+- Adiando o sócio: os dividendos do sócio que pode adiar nas 13 semanas saem do horizonte (90 dias). A tabela de adiamento mostra os meses em que eles voltam.
+- Pipeline (ESY): os PROVÁVEIS entram somados aos recebimentos cadastrados; os POSSÍVEIS entram só no cenário otimista. Data de recebimento = fechamento + 14 dias até o treinamento + prazo. Negócios com fechamento vencido no CRM ficam fora.
+- O consolidado supõe que o caixa circula entre as empresas por mútuo.
 - Ficam fora das entradas operacionais as transferências (TRAP/TRAR) e os empréstimos.
 
 ## 3. Publicação no painel
 
-1. Envie os 8 arquivos de `out/` com `upload_asset` para o artefato `4954677f-2c16-4989-b578-e5cad5d3bb23`. Use o nome `<id>.json`.
+1. Envie os 10 arquivos de `out/` com `upload_asset` para o artefato `4954677f-2c16-4989-b578-e5cad5d3bb23`. Use o nome `<id>.json`.
 2. Para cada `datasets/<id>`:
    - leia o documento com `db_get` para obter a `version`;
    - faça `db_write` com `op: "update"` e `ifVersion` igual a essa version;
@@ -59,7 +77,8 @@ Premissas, definidas em `cenarios.py`:
 
 Ao terminar, escreva um resumo de 3 a 5 linhas, comparando com a semana anterior:
 
-- necessidade de capital de giro, no cenário base e no de estresse;
+- necessidade de capital de giro nos cenários base, estresse e "adiando sócio + prováveis";
+- negócios do CRM que mudaram de data ou de etapa, e os que têm fechamento vencido;
 - menor saldo projetado e a semana em que ele ocorre;
 - títulos a receber vencidos;
 - qualquer mudança relevante.

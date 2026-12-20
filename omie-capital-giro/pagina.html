@@ -31,23 +31,24 @@
 <div class="cg" data-read lang="pt-BR">
 <header id="topo">
   <h1>Capital de giro — Macesy e ESY</h1>
-  <p class="sub">Relatório semanal para Mac, Edson e Solange. Dados da Omie extraídos em <span data-draw="extraido">—</span>.</p>
-  <p class="lead" id="conclusao">No cenário base, o caixa somado das duas empresas chega a <b data-draw="k-min" data-source="kpis" data-field="min_saldo_base" data-where="empresa=Consolidado">—</b> na semana de <b data-draw="k-minsem">—</b>. Para atravessar os próximos 3 meses sem descer da reserva mínima, faltam <b data-draw="k-nec" data-source="kpis" data-field="necessidade_base" data-where="empresa=Consolidado">—</b> de capital de giro. Se nada além do que está cadastrado na Omie entrar, faltam <b data-draw="k-nec-est" data-source="kpis" data-field="necessidade_estresse" data-where="empresa=Consolidado">—</b>.</p>
+  <p class="sub">Relatório semanal para a diretoria. Dados da Omie extraídos em <span data-draw="extraido">—</span>.</p>
+  <p class="lead" id="conclusao">No cenário base, o caixa somado das duas empresas chega a <b data-draw="k-min" data-source="kpis" data-field="min_saldo_base" data-where="empresa=Consolidado">—</b> na semana de <b data-draw="k-minsem">—</b>. Para atravessar os próximos 3 meses sem descer da reserva mínima, faltam <b data-draw="k-nec" data-source="kpis" data-field="necessidade_base" data-where="empresa=Consolidado">—</b> de capital de giro. Se nada além do que está cadastrado na Omie entrar, faltam <b data-draw="k-nec-est" data-source="kpis" data-field="necessidade_estresse" data-where="empresa=Consolidado">—</b>. Com os dividendos do sócio adiados por 90 dias e os negócios PROVÁVEIS da ESY no CRM, a necessidade cai para <b data-draw="k-nec-ap" data-source="kpis" data-field="necessidade_adiando_provaveis" data-where="empresa=Consolidado">—</b>.</p>
 </header>
 
 <section id="indicadores" class="grid">
   <div class="card" id="card-saldo" data-embeddable><div class="k-label">Saldo em conta hoje (consolidado)</div><div class="k-val" data-draw="k-saldo" data-source="kpis" data-field="saldo_hoje" data-where="empresa=Consolidado">—</div><div class="k-note">dos quais <span data-draw="k-emp" data-source="kpis" data-field="emprestimos_dez" data-where="empresa=Consolidado">—</span> vieram de empréstimos nas últimas 4 semanas</div></div>
   <div class="card" id="card-queima" data-embeddable><div class="k-label">Resultado de caixa por semana (últimas 13 semanas)</div><div class="k-val" data-draw="k-queima" data-source="kpis" data-field="queima_semanal" data-where="empresa=Consolidado">—</div><div class="k-note">entradas menos saídas, sem empréstimos e transferências</div></div>
-  <div class="card" id="card-nec" data-embeddable><div class="k-label">Capital de giro necessário — cenário base</div><div class="k-val" data-draw="k-nec2" data-source="kpis" data-field="necessidade_base" data-where="empresa=Consolidado">—</div><div class="k-note">nas próximas 13 semanas, com reserva de 2 semanas de saídas</div></div>
+  <div class="card" id="card-nec" data-embeddable><div class="k-label">Capital de giro necessário — cenário base</div><div class="k-val" data-draw="k-nec2" data-source="kpis" data-field="necessidade_base" data-where="empresa=Consolidado">—</div><div class="k-note">nas próximas 13 semanas, com reserva de 4 semanas de saídas (<span data-draw="k-res" data-source="kpis" data-field="reserva" data-where="empresa=Consolidado">—</span>)</div></div>
   <div class="card" id="card-nec-est" data-embeddable><div class="k-label">Capital de giro necessário — cenário de estresse</div><div class="k-val" data-draw="k-nec-est2" data-source="kpis" data-field="necessidade_estresse" data-where="empresa=Consolidado">—</div><div class="k-note">só com o que já está cadastrado na Omie</div></div>
-  <div class="card" id="card-div" data-embeddable><div class="k-label">Base, sem as distribuições de lucro programadas</div><div class="k-val" data-draw="k-semdiv" data-source="kpis" data-field="necessidade_base_sem_div" data-where="empresa=Consolidado">—</div><div class="k-note">Macesy tem <span data-draw="k-div" data-source="kpis" data-field="dividendos_13s" data-where="empresa=Macesy">—</span> de dividendos agendados</div></div>
+  <div class="card" id="card-adia" data-embeddable><div class="k-label">Base, adiando os dividendos do sócio por 90 dias</div><div class="k-val" data-draw="k-adia" data-source="kpis" data-field="necessidade_adiando_socio" data-where="empresa=Consolidado">—</div><div class="k-note"><span data-draw="k-adiav" data-source="kpis" data-field="dividendos_adiaveis_13s" data-where="empresa=Macesy">—</span> saem do horizonte; os do outro sócio continuam</div></div>
+  <div class="card" id="card-ap" data-embeddable><div class="k-label">Adiando os dividendos do sócio + negócios PROVÁVEIS da ESY</div><div class="k-val" data-draw="k-ap" data-source="kpis" data-field="necessidade_adiando_provaveis" data-where="empresa=Consolidado">—</div><div class="k-note">PROVÁVEIS que caem nas 13 semanas: <span data-draw="k-prov" data-source="kpis" data-field="pipeline_provavel_13s" data-where="empresa=ESY">—</span></div></div>
 </section>
 
 <section id="por-empresa">
   <h2>Por empresa</h2>
   <p class="sub">Cada CNPJ precisa fechar o próprio caixa: o saldo de uma empresa só cobre a outra por mútuo formal.</p>
   <div class="tw"><table data-source="kpis" data-row-key="empresa">
-    <thead><tr><th data-field="empresa">Empresa</th><th data-field="saldo_hoje">Saldo hoje</th><th data-field="emprestimos_dez">Empréstimos dez.</th><th data-field="queima_semanal">Caixa/semana (13s)</th><th data-field="reserva">Reserva mínima</th><th data-field="min_saldo_base">Menor saldo (base)</th><th data-field="semana_min_base">Semana</th><th data-field="necessidade_base">Necessidade (base)</th><th data-field="necessidade_estresse">Necessidade (estresse)</th><th data-field="necessidade_base_sem_div">Base sem dividendos</th></tr></thead>
+    <thead><tr><th data-field="empresa">Empresa</th><th data-field="saldo_hoje">Saldo hoje</th><th data-field="emprestimos_dez">Empréstimos dez.</th><th data-field="queima_semanal">Caixa/semana (13s)</th><th data-field="reserva">Reserva mínima</th><th data-field="min_saldo_base">Menor saldo (base)</th><th data-field="semana_min_base">Semana</th><th data-field="necessidade_base">Necessidade (base)</th><th data-field="necessidade_estresse">Necessidade (estresse)</th><th data-field="necessidade_adiando_socio">Base adiando sócio</th><th data-field="necessidade_provaveis">Base + prováveis</th><th data-field="necessidade_adiando_provaveis">Adiando + prováveis</th><th data-field="necessidade_com_possiveis">Prováveis + possíveis</th></tr></thead>
     <tbody data-draw="t-kpis"></tbody></table></div>
 </section>
 
@@ -56,14 +57,14 @@
   <select class="dash-select" id="sel-emp" aria-label="Empresa"><option value="Consolidado">Consolidado</option><option value="Macesy">Macesy</option><option value="ESY">ESY</option></select></div>
   <p class="sub">Saldo no fim de cada semana. A linha tracejada é a reserva mínima.</p>
   <div class="chart" data-draw="c-saldo" data-source="fluxo kpis"></div>
-  <div class="legend"><span><span class="sw" style="background:var(--dash-c0,currentColor)" data-draw="sw0"></span>Cenário base</span><span><span class="sw" data-draw="sw1"></span>Estresse (só cadastrado)</span><span><span class="sw" style="border-top:2px dashed var(--cds-chart-reference);height:0"></span>Reserva mínima</span></div>
+  <div class="legend"><span><span class="sw" style="background:var(--dash-c0,currentColor)" data-draw="sw0"></span>Cenário base</span><span><span class="sw" data-draw="sw1"></span>Estresse (só cadastrado)</span><span><span class="sw" data-draw="sw2"></span>Adiando sócio + prováveis</span><span><span class="sw" style="border-top:2px dashed var(--cds-chart-reference);height:0"></span>Reserva mínima</span></div>
 </section>
 
 <section id="fluxo-semanal">
   <h2>Fluxo de caixa semanal — realizado e projetado</h2>
   <p class="sub">Empresa escolhida acima. Realizado: baixas das últimas 13 semanas. Projetado: cenário base.</p>
   <div class="tw"><table data-source="fluxo" data-row-key="empresa,tipo,semana">
-    <thead><tr><th data-field="semana">Semana de</th><th data-field="tipo" class="l">Tipo</th><th data-field="entradas">Entradas</th><th data-field="saidas">Saídas</th><th data-field="emprestimos">Empréstimos recebidos</th><th data-field="saldo_base">Saldo (base)</th><th data-field="saldo_estresse">Saldo (estresse)</th></tr></thead>
+    <thead><tr><th data-field="semana">Semana de</th><th data-field="tipo" class="l">Tipo</th><th data-field="entradas">Entradas</th><th data-field="saidas">Saídas</th><th data-field="emprestimos">Empréstimos recebidos</th><th data-field="saldo_base">Saldo (base)</th><th data-field="saldo_estresse">Saldo (estresse)</th><th data-field="saldo_adiando_provaveis">Saldo (adiando + prováveis)</th></tr></thead>
     <tbody data-draw="t-fluxo"></tbody></table></div>
 </section>
 
@@ -72,10 +73,29 @@
   <ul class="alerts">
     <li><b data-draw="a-emp" data-source="kpis" data-field="emprestimos_dez" data-where="empresa=Consolidado">—</b> do saldo atual são empréstimos bancários tomados nas últimas 4 semanas. Sem eles, o caixa de hoje seria bem menor do que parece.</li>
     <li>Nas últimas 13 semanas as duas empresas gastaram mais do que receberam: <b data-draw="a-res" data-source="kpis" data-field="resultado_caixa_13s" data-where="empresa=Consolidado">—</b> no período.</li>
-    <li>A Macesy tem <b data-draw="a-div" data-source="kpis" data-field="dividendos_13s" data-where="empresa=Macesy">—</b> de distribuição de lucros agendada nas próximas 13 semanas. Adiá-la reduz a necessidade da Macesy no cenário base de <b data-draw="a-mac-base" data-source="kpis" data-field="necessidade_base" data-where="empresa=Macesy">—</b> para <b data-draw="a-mac-sd" data-source="kpis" data-field="necessidade_base_sem_div" data-where="empresa=Macesy">—</b>.</li>
+    <li>A Macesy tem <b data-draw="a-div" data-source="kpis" data-field="dividendos_13s" data-where="empresa=Macesy">—</b> de dividendos agendados nas próximas 13 semanas. Adiar só a parte do sócio reduz a necessidade da Macesy de <b data-draw="a-mac-base" data-source="kpis" data-field="necessidade_base" data-where="empresa=Macesy">—</b> para <b data-draw="a-mac-ad" data-source="kpis" data-field="necessidade_adiando_socio" data-where="empresa=Macesy">—</b>. O valor adiado volta em abril e maio, junto com as parcelas normais (tabela abaixo).</li>
+    <li>Os negócios PROVÁVEIS da ESY se concentram no fim da janela: as turmas que mais pesam pagam em março. Um atraso de duas semanas nesses treinamentos empurra boa parte desse dinheiro para depois das 13 semanas.</li>
+    <li>O maior negócio do CRM é POSSÍVEL e só fecha em abril. Ele não entra em nenhum cenário destas 13 semanas.</li>
+    <li>Cinco negócios do CRM têm data de fechamento já vencida (agosto e setembro de 2026). Eles ficaram fora dos cálculos até o comercial atualizar as datas.</li>
     <li>No cenário base, a ESY sozinha precisa de <b data-draw="a-esy" data-source="kpis" data-field="necessidade_base" data-where="empresa=ESY">—</b>. A receita dela depende de poucos contratos (veja o DRE e a pontualidade).</li>
     <li>Da 8ª semana em diante, o cenário base supõe faturar 85% do ritmo das últimas 13 semanas, porque quase nada está cadastrado na Omie para esse período.</li>
   </ul>
+</section>
+
+<section id="pipeline">
+  <h2>Pipeline da ESY no CRM: quando o dinheiro entra</h2>
+  <p class="sub">Negócios com condição de pagamento revisada pelo comercial. PROVÁVEL = quase certo; POSSÍVEL = ainda a validar. Uma linha por parcela.</p>
+  <div class="tw"><table data-source="pipeline" data-row-key="negocio,recebimento">
+    <thead><tr><th data-field="negocio" class="l">Negócio</th><th data-field="classe" class="l">Classe</th><th data-field="via_parceiro" class="l">Via parceiro</th><th data-field="fechamento">Fechamento</th><th data-field="condicao" class="l">Condição</th><th data-field="recebimento">Recebimento</th><th data-field="valor">Valor</th><th data-field="no_horizonte" class="l">Nas 13 semanas?</th></tr></thead>
+    <tbody data-draw="t-pipe"></tbody></table></div>
+</section>
+
+<section id="adiamento">
+  <h2>Dividendos do sócio adiados por 90 dias</h2>
+  <p class="sub">Parcelas que saem das próximas 13 semanas e quanto pesa cada mês depois disso, somando parcela normal e adiada.</p>
+  <div class="tw"><table data-source="adiamento" data-row-key="tipo,mes">
+    <thead><tr><th data-field="tipo" class="l">Tipo</th><th data-field="data_original">Data original</th><th data-field="nova_data">Nova data / mês</th><th data-field="parcela_normal">Parcela normal</th><th data-field="parcela_adiada">Parcela adiada</th><th data-field="valor">Total</th></tr></thead>
+    <tbody data-draw="t-adia"></tbody></table></div>
 </section>
 
 <section id="pagar">
@@ -120,7 +140,7 @@
 </section>
 
 <details id="premissas"><summary>Como os números são calculados</summary>
-<p>Reserva mínima: 2 semanas da saída média realizada de cada empresa. Cenário base: recebimentos cadastrados na Omie nas 7 primeiras semanas; depois, 85% da entrada média semanal das últimas 13 semanas, somada aos custos variáveis que costumam não estar cadastrados. Cenário de estresse: só os títulos a pagar e a receber já cadastrados. Necessidade de capital de giro = reserva mínima menos o menor saldo projetado. Transferências entre contas da mesma empresa e entradas de empréstimo ficam fora das entradas operacionais. A empresa Villas não entra no relatório.</p>
+<p>Reserva mínima: 4 semanas da saída média realizada de cada empresa. Cenário base: recebimentos cadastrados na Omie nas 7 primeiras semanas; depois, 85% da entrada média semanal das últimas 13 semanas, somada aos custos variáveis que costumam não estar cadastrados. Cenário de estresse: só os títulos a pagar e a receber já cadastrados. Necessidade de capital de giro = reserva mínima menos o menor saldo projetado. Transferências entre contas da mesma empresa e entradas de empréstimo ficam fora das entradas operacionais. Adiamento: as parcelas de dividendos do sócio nas 13 semanas são deslocadas 90 dias; as do outro sócio ficam como estão. Pipeline (só ESY, Zoho CRM): data de recebimento = data de fechamento + 14 dias até o treinamento + prazo combinado (50% na confirmação e 50% 14 dias após o treinamento, ou 100% 14, 30 ou 45 dias após o treinamento). Os negócios que não vêm da parceiro foram atribuídos à ESY até confirmação. O consolidado supõe que o caixa pode circular entre as duas empresas por mútuo. A empresa Villas não entra no relatório.</p>
 </details>
 </div>
 <script>
@@ -134,19 +154,22 @@ const kv=(name,emp,f,cls)=>dash.draw(name,(el)=>{const v=kp(emp,f);el.textConten
 const neg=(v)=>v<0, pos=(v)=>v>0;
 kv('k-min','Consolidado','min_saldo_base',neg);kv('k-nec','Consolidado','necessidade_base',pos);kv('k-nec-est','Consolidado','necessidade_estresse',pos);
 kv('k-saldo','Consolidado','saldo_hoje');kv('k-emp','Consolidado','emprestimos_dez');kv('k-queima','Consolidado','queima_semanal',neg);
-kv('k-nec2','Consolidado','necessidade_base',pos);kv('k-nec-est2','Consolidado','necessidade_estresse',pos);kv('k-semdiv','Consolidado','necessidade_base_sem_div',pos);kv('k-div','Macesy','dividendos_13s');
-kv('a-emp','Consolidado','emprestimos_dez');kv('a-res','Consolidado','resultado_caixa_13s',neg);kv('a-div','Macesy','dividendos_13s');kv('a-mac-base','Macesy','necessidade_base');kv('a-mac-sd','Macesy','necessidade_base_sem_div');kv('a-esy','ESY','necessidade_base');
+kv('k-nec2','Consolidado','necessidade_base',pos);kv('k-nec-est2','Consolidado','necessidade_estresse',pos);kv('k-res','Consolidado','reserva');
+kv('k-nec-ap','Consolidado','necessidade_adiando_provaveis',pos);kv('k-adia','Consolidado','necessidade_adiando_socio',pos);kv('k-adiav','Macesy','dividendos_adiaveis_13s');kv('k-ap','Consolidado','necessidade_adiando_provaveis',pos);kv('k-prov','ESY','pipeline_provavel_13s');
+kv('a-emp','Consolidado','emprestimos_dez');kv('a-res','Consolidado','resultado_caixa_13s',neg);kv('a-div','Macesy','dividendos_13s');kv('a-mac-base','Macesy','necessidade_base');kv('a-mac-ad','Macesy','necessidade_adiando_socio');kv('a-esy','ESY','necessidade_base');
 dash.draw('k-minsem',(el)=>{const v=kp('Consolidado','semana_min_base');el.textContent=v?dt(v):'—';});
 dash.draw('extraido',(el)=>{const k=dash.data('kpis');const m=k.status==='ok'&&k.meta?[].concat(k.meta).find(x=>x&&x.label==='Extraído em'):null;el.textContent=m?dt(m.value):'—';});
 document.querySelectorAll('#sel-emp').forEach(s=>s.addEventListener('change',()=>{dash.draw('c-saldo');dash.draw('t-fluxo');}));
 function tbl(name,src,cols,filter,sort,keyf){dash.draw(name,(tb)=>{const d=dash.data(src);tb.replaceChildren();
   if(d.status==='error'){const tr=tb.insertRow();const td=tr.insertCell();td.colSpan=cols.length;td.textContent='Não foi possível carregar estes dados.';return;}
   if(d.status!=='ok')return;let rows=d.data.filter(filter||(()=>true));if(sort)rows=rows.slice().sort(sort);
-  rows.forEach(r=>{const tr=tb.insertRow();if(keyf)tr.dataset.key=keyf(r);if(r.tipo==='Projetado')tr.className='proj';cols.forEach(([f,fmt,cls])=>{const td=tr.insertCell();td.textContent=fmt?fmt(r[f],r):(r[f]??'—');if(cls){const c=cls(r[f],r);if(c)td.className=c;}if(f==='cliente'||f==='categoria'||f==='centro_custo'||f==='faixa'||f==='documento'||f==='situacao'||f==='tipo'||f==='mes')td.classList.add('l');});});});}
+  rows.forEach(r=>{const tr=tb.insertRow();if(keyf)tr.dataset.key=keyf(r);if(r.tipo==='Projetado')tr.className='proj';cols.forEach(([f,fmt,cls])=>{const td=tr.insertCell();td.textContent=fmt?fmt(r[f],r):(r[f]??'—');if(cls){const c=cls(r[f],r);if(c)td.className=c;}if(f==='cliente'||f==='categoria'||f==='centro_custo'||f==='faixa'||f==='documento'||f==='situacao'||f==='tipo'||f==='mes'||f==='negocio'||f==='classe'||f==='via_parceiro'||f==='condicao'||f==='no_horizonte')td.classList.add('l');});});});}
 const enc=(...a)=>a.map(x=>encodeURIComponent(String(x))).join(',');
 const red=(v)=>v<0?'bad':'';
-tbl('t-kpis','kpis',[['empresa'],['saldo_hoje',brl],['emprestimos_dez',brl],['queima_semanal',brl,red],['reserva',brl],['min_saldo_base',brl,red],['semana_min_base',dt],['necessidade_base',brl,v=>v>0?'bad':'ok'],['necessidade_estresse',brl,v=>v>0?'bad':'ok'],['necessidade_base_sem_div',brl,v=>v>0?'warn':'ok']]);
-tbl('t-fluxo','fluxo',[['semana',dt],['tipo'],['entradas',brl],['saidas',brl],['emprestimos',v=>v?brl(v):''],['saldo_base',v=>v==null?'':brl(v),red],['saldo_estresse',v=>v==null?'':brl(v),red]],r=>{const e=cgEmp();return e==='Consolidado'?r.empresa==='Consolidado'||false:r.empresa===e;},(a,b)=>a.semana<b.semana?-1:1,r=>enc(r.empresa,r.tipo,r.semana));
+tbl('t-kpis','kpis',[['empresa'],['saldo_hoje',brl],['emprestimos_dez',brl],['queima_semanal',brl,red],['reserva',brl],['min_saldo_base',brl,red],['semana_min_base',dt],['necessidade_base',brl,v=>v>0?'bad':'ok'],['necessidade_estresse',brl,v=>v>0?'bad':'ok'],['necessidade_adiando_socio',brl,v=>v>0?'warn':'ok'],['necessidade_provaveis',brl,v=>v>0?'warn':'ok'],['necessidade_adiando_provaveis',brl,v=>v>0?'warn':'ok'],['necessidade_com_possiveis',brl,v=>v>0?'warn':'ok']]);
+tbl('t-fluxo','fluxo',[['semana',dt],['tipo'],['entradas',brl],['saidas',brl],['emprestimos',v=>v?brl(v):''],['saldo_base',v=>v==null?'':brl(v),red],['saldo_estresse',v=>v==null?'':brl(v),red],['saldo_adiando_provaveis',v=>v==null?'':brl(v),red]],r=>{const e=cgEmp();return e==='Consolidado'?r.empresa==='Consolidado'||false:r.empresa===e;},(a,b)=>a.semana<b.semana?-1:1,r=>enc(r.empresa,r.tipo,r.semana));
+tbl('t-pipe','pipeline',[['negocio'],['classe'],['via_parceiro',v=>v?'Sim':'Não'],['fechamento',dt],['condicao'],['recebimento',dt],['valor',brl],['no_horizonte',v=>v,v=>v==='Sim'?'':'warn']],null,(a,b)=>a.recebimento<b.recebimento?-1:a.recebimento>b.recebimento?1:0,r=>enc(r.negocio,r.recebimento));
+tbl('t-adia','adiamento',[['tipo'],['data_original',v=>v?dt(v):''],['nova_data',(v,r)=>v?dt(v):r.mes],['parcela_normal',v=>v==null?'':brl(v)],['parcela_adiada',v=>v==null?'':brl(v)],['valor',brl]],null,(a,b)=>a.tipo===b.tipo?(a.mes<b.mes?-1:1):(a.tipo<b.tipo?1:-1),r=>enc(r.tipo,r.mes));
 tbl('t-pagar','pagar_faixas',[['empresa'],['faixa'],['valor',brl]],null,(a,b)=>a.empresa===b.empresa?a.ordem-b.ordem:(a.empresa<b.empresa?1:-1));
 tbl('t-receber','receber',[['empresa'],['cliente'],['documento'],['vencimento',dt],['valor',brl],['dias_atraso',v=>String(v),v=>v>0?'bad':''],['situacao']],null,(a,b)=>a.vencimento<b.vencimento?-1:1);
 tbl('t-pont','pontualidade',[['empresa'],['cliente'],['titulos'],['recebido',brl],['atraso_medio_dias',v=>cgLoc.format('.1f')(v),v=>v>5?'warn':''],['pagos_com_atraso']],null,(a,b)=>b.recebido-a.recebido);
@@ -156,25 +179,26 @@ dash.draw('t-cat',(tb)=>{const d=dash.data('despesas_cat');tb.replaceChildren();
 tbl('t-cc','despesas_cc',[['empresa'],['centro_custo'],['valor',brl]],null,(a,b)=>a.empresa===b.empresa?b.valor-a.valor:(a.empresa<b.empresa?1:-1));
 dash.draw('sw0',(el)=>{el.style.background=dash.colors[0];});
 dash.draw('sw1',(el)=>{el.style.background=dash.colors[1];});
+dash.draw('sw2',(el)=>{el.style.background=dash.colors[2];});
 dash.draw('c-saldo',(el)=>{
   const f=dash.data('fluxo');el.replaceChildren();if(f.status==='error'){el.textContent='Não foi possível carregar o fluxo.';return;}if(f.status!=='ok')return;
   const e=cgEmp();const rows=f.data.filter(r=>r.empresa===e&&r.tipo==='Projetado').sort((a,b)=>a.semana<b.semana?-1:1);
   const res=kp(e,'reserva');const W=el.clientWidth||600,H=300,m={t:12,r:16,b:28,l:72};
   const x=d3.scalePoint().domain(rows.map(r=>r.semana)).range([m.l,W-m.r]);
-  const vals=rows.flatMap(r=>[r.saldo_base,r.saldo_estresse]).concat([res||0,0]);
+  const vals=rows.flatMap(r=>[r.saldo_base,r.saldo_estresse,r.saldo_adiando_provaveis]).concat([res||0,0]);
   const y=d3.scaleLinear().domain(d3.extent(vals)).nice().range([H-m.b,m.t]);
-  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',`Saldo projetado de ${e} nas próximas 13 semanas, cenários base e estresse`);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',`Saldo projetado de ${e} nas próximas 13 semanas, cenários base, estresse e adiando dividendos do sócio com negócios prováveis`);
   svg.append('g').attr('class','axis').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(v=>cgLoc.format(',.0f')(v/1000)+' mil'));
   const every=W<500?3:2;
   svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(x.domain().filter((_,i)=>i%every===0)).tickFormat(s=>dt(s).slice(0,5)));
   svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).style('stroke','var(--cds-chart-grid)');
   if(res!=null)svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(res)).attr('y2',y(res)).style('stroke','var(--cds-chart-reference)').attr('stroke-dasharray','5,4');
-  [['saldo_base',0],['saldo_estresse',1]].forEach(([k,i])=>{svg.append('path').datum(rows).attr('fill','none').style('stroke',dash.colors[i]).attr('stroke-width',2).attr('d',d3.line().x(r=>x(r.semana)).y(r=>y(r[k])));
+  [['saldo_base',0],['saldo_estresse',1],['saldo_adiando_provaveis',2]].forEach(([k,i])=>{svg.append('path').datum(rows).attr('fill','none').style('stroke',dash.colors[i]).attr('stroke-width',2).attr('d',d3.line().x(r=>x(r.semana)).y(r=>y(r[k])));
     svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx',r=>x(r.semana)).attr('cy',r=>y(r[k])).attr('r',3).style('fill',dash.colors[i]);});
   const tip=d3.select(el).append('div').attr('class','tip');
   svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',W-m.l-m.r).attr('height',H-m.t-m.b).attr('fill','transparent')
    .on('pointermove',(ev)=>{const [px]=d3.pointer(ev);const i=d3.leastIndex(rows,r=>Math.abs(x(r.semana)-px));const r=rows[i];if(!r)return;
-     tip.style('display','block').html('');tip.append('div').text('Semana de '+dt(r.semana));tip.append('div').text('Base: '+brl(r.saldo_base));tip.append('div').text('Estresse: '+brl(r.saldo_estresse));if(res!=null)tip.append('div').text('Reserva: '+brl(res));
+     tip.style('display','block').html('');tip.append('div').text('Semana de '+dt(r.semana));tip.append('div').text('Base: '+brl(r.saldo_base));tip.append('div').text('Estresse: '+brl(r.saldo_estresse));tip.append('div').text('Adiando + prováveis: '+brl(r.saldo_adiando_provaveis));if(res!=null)tip.append('div').text('Reserva: '+brl(res));
      const tx=Math.min(x(r.semana)+10,W-170);tip.style('left',tx+'px').style('top','10px');})
    .on('pointerleave',()=>tip.style('display','none'));
 });

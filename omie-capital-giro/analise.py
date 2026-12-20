@@ -91,6 +91,9 @@ pc=defaultdict(float)
 for x in cp:
     if wk(x['prev'],W0)<NP: pc[(x['e'],x['catn'])]+=x['v']
 out['pagar_cat']=sorted([[k[0],k[1],round(v,2)] for k,v in pc.items()],key=lambda r:-r[2])
+# dividendos programados (todos, inclusive após o horizonte): [empresa, fornecedor, data prevista, valor]
+isdiv=lambda n: 'Dividendos' in n or 'Distribuição de lucros' in n
+out['dividendos']=sorted([[x['e'],x['forn'],str(max(x['prev'],W0)),x['v']] for x in cp if isdiv(x['catn'])],key=lambda r:r[2])
 # despesas realizadas por categoria e centro de custo
 dc=defaultdict(float); dd=defaultdict(float)
 for x in real:
