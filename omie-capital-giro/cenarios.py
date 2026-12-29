@@ -24,6 +24,18 @@ for e,f,d,v in R['dividendos']:
 for a in adiados:
     m=a['nova'][:7]; pos.setdefault(m,{'normal':0,'adiado':0}); pos[m]['adiado']+=a['valor']
 # ---- pipeline do CRM (raw/pipeline_esy.json, opcional) ----
+# ---- empréstimos novos sem parcelas cadastradas na Omie (raw/emprestimos.json, opcional) ----
+# [{"empresa","valor","data","taxa_am","tr_am","carencia_meses","juros_carencia":"pagos"|"capitalizados"}]
+try: emps=json.load(open(BASE+'/raw/emprestimos.json'))
+except FileNotFoundError: emps=[]
+juros_w={e:[0.0]*NP for e in E}
+for x in emps:
+    if x.get('juros_carencia','pagos')!='pagos': continue
+    d0=dt.date.fromisoformat(x['data']); j=x['valor']*(x['taxa_am']+x.get('tr_am',0))
+    for k in range(1,x['carencia_meses']+1):
+        m=d0.month-1+k; d=d0.replace(year=d0.year+m//12,month=m%12+1)
+        w=wk(d)
+        if 0<=w<NP: juros_w[x['empresa']][w]+=j
 try: pipe=json.load(open(BASE+'/raw/pipeline_esy.json'))['negocios']
 except FileNotFoundError: pipe=[]
 def parcelas(n):
@@ -59,17 +71,17 @@ for e in E:
                     necessidade=round(max(0,reserva-mn)),serie=serie)
     reg=lambda w: pj[w]['receber']
     mix=lambda w: pj[w]['receber'] if w<REG_WEEKS else HAIR*avg_in
-    pag_base=lambda w: pj[w]['pagar']+(gap if w>=REG_WEEKS else 0)
+    pag_base=lambda w: pj[w]['pagar']+(gap if w>=REG_WEEKS else 0)+juros_w[e][w]
     tem_pipe=any(pipe_w[c][e][w] for c in pipe_w for w in range(NP))
     prov=(lambda w: pj[w]['receber']+pipe_w['PROVAVEL'][e][w]) if tem_pipe else mix   # sem pipeline: regra do base
-    sc={'estresse':run(reg,lambda w: pj[w]['pagar']),
+    sc={'estresse':run(reg,lambda w: pj[w]['pagar']+juros_w[e][w]),
         'base':run(mix,pag_base),
         'base_adiando_socio':run(mix,lambda w: pag_base(w)-adia_w[e][w]),
         'base_sem_dividendos':run(mix,lambda w: pag_base(w)-div_w[e][w]),
         'cadastrado_provaveis':run(prov,pag_base),
         'cadastrado_provaveis_possiveis':run(lambda w: prov(w)+pipe_w['POSSIVEL'][e][w],pag_base),
         'adiando_socio_provaveis':run(prov,lambda w: pag_base(w)-adia_w[e][w])}
-    res[e]=dict(avg_in=round(avg_in),avg_out=round(avg_out),reg_out=round(reg_out),gap=round(gap),reserva=round(reserva),
+    res[e]=dict(juros_emprestimos_13s=round(sum(juros_w[e])),avg_in=round(avg_in),avg_out=round(avg_out),reg_out=round(reg_out),gap=round(gap),reserva=round(reserva),
         dividendos_13s=round(sum(div_w[e])),dividendos_adiaveis_13s=round(sum(adia_w[e])),
         pipeline_provavel_13s=round(sum(pipe_w['PROVAVEL'][e])),pipeline_possivel_13s=round(sum(pipe_w['POSSIVEL'][e])),
         entrada_base_sem8a13=round(HAIR*avg_in*(NP-REG_WEEKS)),cen=sc)

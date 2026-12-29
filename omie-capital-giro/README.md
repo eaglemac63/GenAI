@@ -29,6 +29,7 @@ Defina `OMIE_DIR` (por exemplo `$PWD/.omie`) e grave cada resposta, como veio, e
 Dois arquivos de entrada não vêm da Omie e ficam só em `$OMIE_DIR/raw/` (nunca no repositório):
 
 - `socios.json`: `{"Macesy": {"adiavel_90d": [codigo_fornecedor], "nao_adiavel": [codigo_fornecedor]}}`. Diz de qual sócio os dividendos podem ser adiados por 90 dias.
+- `emprestimos.json`: empréstimos novos que ainda não têm parcelas cadastradas na Omie. Formato: `[{"empresa", "valor", "data", "taxa_am", "tr_am", "carencia_meses", "juros_carencia": "pagos" ou "capitalizados"}]`. Com `"pagos"`, os juros mensais da carência entram como saída no dia do mês da contratação. Retire o item quando as parcelas forem cadastradas na Omie, para não contar duas vezes.
 - `pipeline_esy.json`: `{"atualizado_zoho": "AAAA-MM-DD", "negocios": [{"id", "nome", "valor", "fechamento", "classe", "cond", "parceiro", "empresa"}]}`. É montado a partir do Zoho CRM (passo 1b).
 
 ### 1b. Pipeline no Zoho CRM (só leitura)

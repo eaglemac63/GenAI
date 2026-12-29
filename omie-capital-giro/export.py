@@ -21,7 +21,7 @@ for e in E:
       entradas_13s=round(ent),saidas_13s=round(sai),resultado_caixa_13s=round(ent-sai),queima_semanal=round((ent-sai)/13),
       reserva=c['reserva'],min_saldo_base=c['cen']['base']['min_saldo'],semana_min_base=c['cen']['base']['semana_min'],
       necessidade_base=c['cen']['base']['necessidade'],min_saldo_estresse=c['cen']['estresse']['min_saldo'],
-      necessidade_estresse=c['cen']['estresse']['necessidade'],dividendos_13s=c['dividendos_13s'],
+      necessidade_estresse=c['cen']['estresse']['necessidade'],dividendos_13s=c['dividendos_13s'],juros_emprestimos_13s=c['juros_emprestimos_13s'],
       necessidade_base_sem_div=c['cen']['base_sem_dividendos']['necessidade'],
       dividendos_adiaveis_13s=c['dividendos_adiaveis_13s'],necessidade_adiando_socio=c['cen']['base_adiando_socio']['necessidade'],
       pipeline_provavel_13s=c['pipeline_provavel_13s'],pipeline_possivel_13s=c['pipeline_possivel_13s'],
@@ -37,7 +37,7 @@ for f_,n_ in (('necessidade_base','base'),('necessidade_estresse','estresse'),('
     t[f_]=C['consolidado'][n_]['necessidade']
 i=min(range(13),key=lambda w:C['consolidado']['base']['serie'][w]); t['semana_min_base']=R['proj_semanas'][i]
 k.append(t)
-w('kpis',k,[{'label':'Premissas','value':f"Reserva mínima = {C['params']['reserva_semanas']} semanas da saída média realizada. Cenário base: recebimentos cadastrados nas semanas 1–{C['params']['reg_weeks']}; depois {int(C['params']['haircut']*100)}% da entrada média semanal das últimas 13 semanas, com os custos variáveis não cadastrados (diferença entre saída média realizada e pagamentos cadastrados). Estresse: só o que está cadastrado na Omie. Adiamento: as parcelas de dividendos do sócio que pode adiar saem do horizonte ({C['params']['adia_dias']} dias). Pipeline (só ESY, Zoho CRM): negócios PROVÁVEIS somados aos recebimentos cadastrados; POSSÍVEIS só no cenário otimista; data de recebimento = fechamento + {C['params']['treino_apos_fechamento']} dias de treinamento + prazo combinado; negócios com fechamento já vencido no CRM ficam fora. O consolidado supõe que o caixa pode circular entre as duas empresas."}])
+w('kpis',k,[{'label':'Premissas','value':f"Reserva mínima = {C['params']['reserva_semanas']} semanas da saída média realizada. Cenário base: recebimentos cadastrados nas semanas 1–{C['params']['reg_weeks']}; depois {int(C['params']['haircut']*100)}% da entrada média semanal das últimas 13 semanas, com os custos variáveis não cadastrados (diferença entre saída média realizada e pagamentos cadastrados). Estresse: só o que está cadastrado na Omie. Adiamento: as parcelas de dividendos do sócio que pode adiar saem do horizonte ({C['params']['adia_dias']} dias). Juros dos empréstimos novos na carência (raw/emprestimos.json) entram como saída mensal. Pipeline (só ESY, Zoho CRM): negócios PROVÁVEIS somados aos recebimentos cadastrados; POSSÍVEIS só no cenário otimista; data de recebimento = fechamento + {C['params']['treino_apos_fechamento']} dias de treinamento + prazo combinado; negócios com fechamento já vencido no CRM ficam fora. O consolidado supõe que o caixa pode circular entre as duas empresas."}])
 # fluxo semanal
 f=[]
 for e in E:
