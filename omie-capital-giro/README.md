@@ -21,7 +21,7 @@ Defina `OMIE_DIR` (por exemplo `$PWD/.omie`) e grave cada resposta, como veio, e
 | `saldo.json` | `financas/resumo:ObterResumoFinancas` | data de hoje. Grave **apenas** `{"Macesy": vTotal, "ESY": vTotal}`, tirado de `contaCorrente.vTotal`. O array `fluxoCaixa` não é usado. |
 | `cp_p1.json`, `cp_p2.json`, … | `financas/contapagar:ListarContasPagar` | `filtrar_por_status: "EMABERTO"`, `registros_por_pagina: 100`, `ordenar_por: "DATA_VENCIMENTO"`. Percorra todas as páginas. |
 | `cr_p1.json`, … | `financas/contareceber:ListarContasReceber` | mesmos filtros de contas a pagar. |
-| `cc_p1.json`, `cc_p2.json`, … | `financas/mf:ListarMovimentos` | `cTpLancamento: "CC"`, `dDtPagtoDe` = segunda-feira de 13 semanas atrás, `dDtPagtoAte` = ontem, `nRegPorPagina: 100`. Percorra todas as páginas. |
+| `cc_p1.json`, `cc_p2.json`, … | `financas/mf:ListarMovimentos` | `cTpLancamento: "CC"`, `cExibirDepartamentos: "S"` (sem ele, o quadro por centro de custo sai vazio), `dDtPagtoDe` = segunda-feira de 13 semanas atrás, `dDtPagtoAte` = ontem, `nRegPorPagina: 100`. Percorra todas as páginas. |
 | `dre_AAAA-MM.json` | `financas/dre:ListarDRE` | `cTipoData: "1"`, `cCmcRemessas: "não"`, `cCmcProdutos: "não"`. Um arquivo por mês, para os 4 meses mais recentes, com o mês corrente incluído. |
 | `categorias.json` | `geral/categorias:ListarCategorias` | todas as páginas. |
 | `ref_extra.json` | `geral/departamentos:ListarDepartamentos` | formato `{"departamentos": {empresa: {codigo: nome}}, "categorias_extra": {empresa: {codigo: nome}}, "cod2cnpj": {"Macesy": {codigo_cliente: cnpj}}}`. `categorias_extra` recebe as categorias que faltam em `ListarCategorias`. `cod2cnpj` é opcional e dá nome a clientes que não aparecem no DRE. |
